@@ -1,0 +1,33 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Git workflow
+
+After every meaningful change, commit with a clean imperative-mood message and push to origin:
+
+```bash
+export PATH="$PATH:/c/Program Files/GitHub CLI"
+git add <files>
+git commit -m "subject line"
+git push
+```
+
+Git identity is already configured locally (`henila / heni07@gmail.com`). Remote: `https://github.com/henila/ClaudeCodeTest`.
+
+## Project structure
+
+Single-file browser app — no build step, no dependencies, no package manager.
+
+- `tictactoe.html` — the entire game (HTML + CSS + JS in one file)
+
+Open directly in a browser to run. No server required.
+
+## Architecture
+
+All game logic lives in `tictactoe.html`:
+
+- **State**: `board` (9-element array), `current` (active player), `gameOver`, `scores`
+- **Win detection**: `WINS` constant holds all 8 winning index combinations; `checkWin()` scans them after each move
+- **Rendering**: `render()` rebuilds the board DOM from scratch on every state change
+- **Entry point**: `init()` resets state and is called on page load and on "New Game"
