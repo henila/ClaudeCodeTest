@@ -4,14 +4,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Git workflow
 
-After every meaningful change, commit with a clean imperative-mood message and push to origin:
+**After every piece of work — no exceptions — commit and push to GitHub.** This ensures no progress is ever lost and the remote always reflects the current state of the project.
 
 ```bash
 export PATH="$PATH:/c/Program Files/GitHub CLI"
 git add <files>
-git commit -m "subject line"
+git commit -m "short imperative subject
+
+Optional longer description if the change needs context."
 git push
 ```
+
+Rules for commit messages:
+- Subject line: imperative mood, ≤72 chars (e.g. `Add restart button`, `Fix win detection for diagonal`)
+- Do not use vague messages like `update`, `fix`, or `changes`
+- If multiple logical changes were made, make multiple commits — one per concern
 
 Git identity is already configured locally (`henila / heni07@gmail.com`). Remote: `https://github.com/henila/ClaudeCodeTest`.
 
